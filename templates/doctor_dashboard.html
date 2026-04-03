@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard – MediSync AI{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+  <div class="dashboard-header">
+    <div>
+      <h2><i class="fas fa-user-md"></i> Doctor Dashboard</h2>
+      <p>Welcome, <strong>{{ session.name }}</strong></p>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">{{ stats.total }}</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat-item yellow">
+      <span class="stat-num">{{ stats.pending }}</span>
+      <span class="stat-label">Pending</span>
+    </div>
+    <div class="stat-item green">
+      <span class="stat-num">{{ stats.approved }}</span>
+      <span class="stat-label">Approved</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3><i class="fas fa-list-alt"></i> All Appointments</h3>
+    </div>
+    {% if appointments %}
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Patient</th>
+            <th>Age / Gender</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appt in appointments %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td><i class="fas fa-user"></i> {{ appt.patient_name }}</td>
+            <td>{{ appt.age or '?' }} / {{ appt.gender or '?' }}</td>
+            <td>{{ appt.date }}</td>
+            <td>{{ appt.time }}</td>
+            <td>{{ appt.reason or '—' }}</td>
+            <td>
+              <span class="badge badge-{{ appt.status | lower }}">{{ appt.status }}</span>
+            </td>
+            <td>
+              <form method="POST" action="{{ url_for('update_appointment', appt_id=appt.id) }}" class="inline-form">
+                <select name="status" class="status-select">
+                  <option value="Pending"   {% if appt.status=='Pending'   %}selected{% endif %}>Pending</option>
+                  <option value="Approved"  {% if appt.status=='Approved'  %}selected{% endif %}>Approved</option>
+                  <option value="Cancelled" {% if appt.status=='Cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+                <button type="submit" class="btn btn-sm"><i class="fas fa-save"></i></button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <i class="fas fa-inbox"></i>
+      <p>No appointments scheduled yet.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

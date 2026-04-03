@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}MediSync AI – Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-shield-heart"></i> Trusted by Doctors & Patients</div>
+    <h1>Smarter Healthcare,<br/><span>Simplified.</span></h1>
+    <p class="hero-sub">MediSync AI connects patients with doctors seamlessly. Book appointments, manage schedules, and take control of your health — all in one place.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('register') }}" class="btn btn-primary"><i class="fas fa-user-plus"></i> Register as Patient</a>
+      <a href="{{ url_for('login') }}" class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Doctor / Patient Login</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hc-icon"><i class="fas fa-stethoscope"></i></div>
+      <h3>5 Specialists</h3>
+      <p>Available for appointments</p>
+    </div>
+    <div class="hero-card">
+      <div class="hc-icon green"><i class="fas fa-calendar-check"></i></div>
+      <h3>Instant Booking</h3>
+      <p>Same-day slots available</p>
+    </div>
+    <div class="hero-card">
+      <div class="hc-icon purple"><i class="fas fa-lock"></i></div>
+      <h3>Secure Records</h3>
+      <p>Your data stays private</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Everything You Need</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <i class="fas fa-user-injured"></i>
+      <h3>Patient Portal</h3>
+      <p>Register, login, and manage your appointments with ease.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-user-md"></i>
+      <h3>Doctor Dashboard</h3>
+      <p>View all appointments, approve or cancel with one click.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-clock"></i>
+      <h3>Real-time Status</h3>
+      <p>Track your appointment status — Pending, Approved, or Cancelled.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-database"></i>
+      <h3>Persistent Records</h3>
+      <p>All data stored securely in a local SQLite database.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

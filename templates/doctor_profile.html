@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Doctor Profile – MediSync AI{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+  <div class="dashboard-header">
+    <div>
+      <h2><i class="fas fa-user-md"></i> Doctor Profile</h2>
+      <p>Your professional information and statistics</p>
+    </div>
+    <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-outline">
+      <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+  </div>
+
+  <div class="profile-layout">
+
+    <!-- Left Sidebar -->
+    <div class="profile-sidebar">
+      <div class="card profile-card-info">
+        <div class="profile-avatar doctor-avatar">
+          <i class="fas fa-user-md"></i>
+        </div>
+        <h3>{{ doctor.name }}</h3>
+        <p class="profile-role-badge doctor-badge">
+          <i class="fas fa-stethoscope"></i>
+          {{ doctor.specialization or 'Specialist' }}
+        </p>
+        <div class="profile-info-list">
+          <div class="profile-info-item">
+            <i class="fas fa-envelope"></i>
+            <span>{{ doctor.email }}</span>
+          </div>
+          {% if doctor.phone %}
+          <div class="profile-info-item">
+            <i class="fas fa-phone"></i>
+            <span>{{ doctor.phone }}</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Content -->
+    <div class="profile-main">
+
+      <!-- Stats -->
+      <div class="stats-bar four-col" style="margin-bottom:1rem;">
+        <div class="stat-item">
+          <span class="stat-num">{{ stats.total }}</span>
+          <span class="stat-label">Total Appointments</span>
+        </div>
+        <div class="stat-item yellow">
+          <span class="stat-num">{{ stats.pending }}</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-item green">
+          <span class="stat-num">{{ stats.approved }}</span>
+          <span class="stat-label">Approved</span>
+        </div>
+        <div class="stat-item blue">
+          <span class="stat-num">{{ stats.completed }}</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </div>
+
+      <!-- Info Card -->
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fas fa-id-card"></i> Professional Details</h3>
+        </div>
+        <div class="card-body">
+          <div class="detail-row">
+            <span class="detail-label">Full Name</span>
+            <span class="detail-value">{{ doctor.name }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Specialization</span>
+            <span class="detail-value specialty-tag">{{ doctor.specialization or 'General Physician' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Email</span>
+            <span class="detail-value">{{ doctor.email }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Role</span>
+            <span class="detail-value"><span class="badge badge-approved">Doctor</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card" style="margin-top:1rem;">
+        <div class="card-header">
+          <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+        </div>
+        <div class="card-body quick-actions">
+          <a href="{{ url_for('doctor_dashboard') }}" class="quick-action-btn">
+            <i class="fas fa-list-alt"></i>
+            <span>View All Appointments</span>
+          </a>
+          <a href="{{ url_for('doctor_dashboard') }}?status=Pending" class="quick-action-btn warning">
+            <i class="fas fa-hourglass-half"></i>
+            <span>Pending ({{ stats.pending }})</span>
+          </a>
+          <a href="{{ url_for('doctor_dashboard') }}?status=Approved" class="quick-action-btn success">
+            <i class="fas fa-check-circle"></i>
+            <span>Approved ({{ stats.approved }})</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard – MediSync AI{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+  <div class="dashboard-header">
+    <div>
+      <h2><i class="fas fa-user-injured"></i> Patient Dashboard</h2>
+      <p>Welcome back, <strong>{{ session.name }}</strong>!</p>
+    </div>
+    <a href="{{ url_for('book_appointment') }}" class="btn btn-primary">
+      <i class="fas fa-plus"></i> Book Appointment
+    </a>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">{{ appointments | length }}</span>
+      <span class="stat-label">Total Appointments</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">{{ appointments | selectattr('status', 'equalto', 'Pending') | list | length }}</span>
+      <span class="stat-label">Pending</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">{{ appointments | selectattr('status', 'equalto', 'Approved') | list | length }}</span>
+      <span class="stat-label">Approved</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3><i class="fas fa-calendar-alt"></i> My Appointments</h3>
+    </div>
+    {% if appointments %}
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Reason</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appt in appointments %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td><i class="fas fa-user-md"></i> {{ appt.doctor_name }}</td>
+            <td><i class="fas fa-calendar"></i> {{ appt.date }}</td>
+            <td><i class="fas fa-clock"></i> {{ appt.time }}</td>
+            <td>{{ appt.reason or '—' }}</td>
+            <td>
+              <span class="badge badge-{{ appt.status | lower }}">{{ appt.status }}</span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <i class="fas fa-calendar-times"></i>
+      <p>No appointments yet. <a href="{{ url_for('book_appointment') }}">Book your first one!</a></p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
